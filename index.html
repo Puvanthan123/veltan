@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valten Enterprise | Kontraktor Pembinaan & Pengubahsuaian Dipercayai</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --primary: #f59e0b; /* Amber/Construction Gold */
+            --primary-hover: #d97706;
+            --secondary: #1e293b; /* Deep Slate/Charcoal */
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* UTILITIES */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--primary-hover);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background-color: var(--primary);
+            color: var(--dark);
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: 0.5px;
+            line-height: 1;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-hover);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 180px 0 100px 0;
+            background: radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.08) 0%, rgba(255, 255, 255, 0) 50%),
+                        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--dark);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-tag i {
+            color: var(--primary);
+        }
+
+        .hero-title {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: transparent;
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 36px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trust-icon {
+            font-size: 24px;
+            color: var(--primary-hover);
+        }
+
+        .trust-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .trust-text span {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        /* Floating Cards on Hero Image Area */
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-img-wrapper {
+            width: 100%;
+            height: 480px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 4px solid white;
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background-color: white;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .fb-1 {
+            bottom: 30px;
+            left: -30px;
+        }
+
+        .fb-2 {
+            top: 40px;
+            right: -20px;
+            animation-delay: 2s;
+        }
+
+        .fb-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--primary-hover);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .fb-content h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .fb-content p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* STATS SECTION */
+        .stats {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--primary-hover);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 24px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-hover);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* WHY CHOOSE US */
+        .why-us {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-img-wrapper {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 500px;
+        }
+
+        .why-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .why-features {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+        }
+
+        .feature-icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(30, 41, 59, 0.05);
+            color: var(--secondary);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .feature-item:hover .feature-icon-box {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .feature-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .feature-info p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* PORTFOLIO SECTION */
+        .portfolio {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .portfolio-img {
+            height: 240px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover .portfolio-img img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--dark);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .portfolio-info {
+            padding: 24px;
+        }
+
+        .portfolio-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .portfolio-info p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .portfolio-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--light);
+            padding: 36px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 32px;
+            color: rgba(245, 158, 11, 0.2);
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--secondary);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .client-profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .client-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50px;
+            background-color: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .client-info h5 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .client-info p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* CONTACT & BOQ FORM SECTION */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info-side {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-info-side h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .contact-info-side p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .cd-icon {
+            width: 44px;
+            height: 44px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .cd-text h4 {
+            font-size: 15px;
+            color: #e2e8f0;
+            margin-bottom: 4px;
+        }
+
+        .cd-text p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Form Container Styles */
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            color: var(--secondary);
+        }
+
+        .form-container h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-container p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: var(--font-main);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background-color: white;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+        }
+
+        /* BOQ Custom Upload Field Style */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--primary);
+            background-color: rgba(245, 158, 11, 0.02);
+        }
+
+        .upload-area i {
+            font-size: 32px;
+            color: var(--gray);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .upload-area:hover i {
+            color: var(--primary);
+        }
+
+        .upload-text {
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .upload-subtext {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-selected-info {
+            display: none;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            color: #166534;
+            font-size: 13px;
+            font-weight: 600;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .file-selected-info button {
+            background: none;
+            border: none;
+            color: #dc2626;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* FAQ SECTION */
+        .faq {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background-color: var(--light);
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--dark);
+            user-select: none;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 24px;
+            color: var(--gray);
+            font-size: 15px;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-color: var(--primary);
+            background-color: white;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+            transition: max-height 0.3s cubic-bezier(1, 0, 1, 0), padding 0.3s ease;
+        }
+
+        .faq-icon {
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: var(--primary-hover);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: #94a3b8;
+            padding: 80px 0 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-about .logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-about .logo-title {
+            color: white;
+        }
+
+        .footer-about p {
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50px;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE MEDIA QUERIES */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-visual {
+                order: -1;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .services-grid, .portfolio-grid, .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta .btn {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-menu-active .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 24px;
+                box-shadow: var(--shadow-lg);
+                border-bottom: 1px solid var(--border-color);
+                gap: 16px;
+            }
+            .hero-title {
+                font-size: 40px;
+            }
+            .services-grid, .portfolio-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .why-img-wrapper {
+                height: 300px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .form-group-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-helmet-safety"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">VALTEN</span>
+                    <span class="logo-subtitle">ENTERPRISE</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Utama</a></li>
+                <li><a href="#perkhidmatan">Perkhidmatan</a></li>
+                <li><a href="#kelebihan">Kelebihan Kami</a></li>
+                <li><a href="#portfolio">Projek Kami</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="#boq-form" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">Dapatkan Sebut Harga</a>
+                <div class="hamburger" id="hamburgerBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <i class="fa-solid fa-certificate"></i> Kontraktor Berdaftar CIDB Gred G3
+                </div>
+                <h1 class="hero-title">Bina Rumah & Premis Impian Anda Bersama <span>Valten Enterprise</span></h1>
+                <p class="hero-desc">Kami komited merealisasikan reka bentuk pembinaan & pengubahsuaian berkualiti tinggi yang telus, mengikut bajet, serta disiapkan tepat pada masa secara professional.</p>
+                
+                <div class="hero-actions">
+                    <a href="#boq-form" class="btn btn-primary">Hantar BOQ / Tanya Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#portfolio" class="btn btn-outline">Lihat Hasil Projek</a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="trust-text">Jaminan Kerja 100% <span>Waranti sehingga 1 tahun</span></div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        <div class="trust-text">Sebutan Harga Telus <span>Tiada kos tersembunyi</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=800" alt="VALTEN ENTERPRISE Construction Site" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800'">
+                </div>
+                
+                <!-- Floating Badges to Boost Trust -->
+                <div class="floating-badge fb-1">
+                    <div class="fb-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="fb-content">
+                        <h4>100% Puas Hati</h4>
+                        <p>Mengikut Standard Tempatan</p>
+                    </div>
+                </div>
+
+                <div class="floating-badge fb-2">
+                    <div class="fb-icon"><i class="fa-solid fa-people-carry-box"></i></div>
+                    <div class="fb-content">
+                        <h4>Pekerja Mahir</h4>
+                        <p>Tenaga Kerja Tempatan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR SECTION -->
+    <section class="container" style="position: relative; margin-top: -40px;">
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>10+</h3>
+                    <p>Tahun Pengalaman</p>
+                </div>
+                <div class="stat-item">
+                    <h3>150+</h3>
+                    <p>Projek Selesai</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Komitmen Kualiti</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Ulasan 5 Bintang</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="perkhidmatan">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Perkhidmatan Kami</span>
+                <h2 class="section-title">Hasil Kerja Berkualiti Terbaik untuk Semua Jenis Projek</h2>
+                <p class="section-desc">Daripada kerja memecah tapak sehinggalah ke kemasan akhir hiasan dalaman, kami menyediakan kepakaran komprehensif.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-house-chimney-crack"></i></div>
+                    <h3>Bina Rumah Baru</h3>
+                    <p>Pakar membina rumah idaman anda daripada lakaran pelan awal, kerja struktur asas, hingga penyerahan kunci rumah lengkap.</p>
+                    <a href="#boq-form" class="service-link">Tanya Sebut Harga <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-hammer"></i></div>
+                    <h3>Ubahsuai (Renovation)</h3>
+                    <p>Penambahan ruang dapur, bilik tidur, pengubahsuaian anjung kenderaan, dan penggantian siling kapur berkualiti tinggi.</p>
+                    <a href="#boq-form" class="service-link">Tanya Sebut Harga <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-file-signature"></i></div>
+                    <h3>Pengiraan BOQ & Rundingan</h3>
+                    <p>Ada pelan bangunan tetapi tiada BOQ (Bill of Quantities)? Hantar pelan anda dan kami berikan sebut harga anggaran kos yang tepat.</p>
+                    <a href="#boq-form" class="service-link">Tanya Sebut Harga <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-us" id="kelebihan">
+        <div class="container why-grid">
+            <div class="why-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800" alt="Valten Enterprise Best Construction Service" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=800'">
+            </div>
+            
+            <div>
+                <span class="section-tag">Mengapa Valten Enterprise?</span>
+                <h2 class="section-title" style="font-size: 32px; margin-bottom: 24px;">Komitmen Kami untuk Kepuasan Mutlak Anda</h2>
+                <p class="section-desc" style="margin-bottom: 30px;">Kami faham bahawa membina atau mengubahsuai rumah memerlukan kos pelaburan yang besar. Oleh itu, kami pastikan setiap ringgit anda bernilai.</p>
+                
+                <div class="why-features">
+                    <!-- Feature 1 -->
+                    <div class="feature-item">
+                        <div class="feature-icon-box"><i class="fa-solid fa-shield-heart"></i></div>
+                        <div class="feature-info">
+                            <h4>Bahan Binaan Premium & Diiktiraf</h4>
+                            <p>Kami hanya menggunakan bahan berkualiti yang diiktiraf oleh SIRIM & standard kebangsaan untuk memastikan ketahanan struktur jangka panjang.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-item">
+                        <div class="feature-icon-box"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="feature-info">
+                            <h4>Penyeliaan Tapak Projek yang Sistematik</h4>
+                            <p>Setiap projek diselia secara harian oleh penyelia projek berpengalaman bagi memastikan tiada kesilapan pembinaan berlaku.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-item">
+                        <div class="feature-icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="feature-info">
+                            <h4>Selesai Mengikut Tempoh Masa</h4>
+                            <p>Kami mengamalkan polisi penalti sekiranya serahan kunci lewat bagi menjamin ketepatan masa kontrak.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Galeri Projek Kami</span>
+                <h2 class="section-title">Hasil Projek Terbaru Valten Enterprise</h2>
+                <p class="section-desc">Bukti nyata kualiti sentuhan pembinaan kami yang melangkaui jangkaan pelanggan.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Portfolio 1 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" alt="Rumah Banglo 2 Tingkat Modern" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800'">
+                        <span class="portfolio-badge">Bina Baru</span>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Banglo Eksklusif 2-Tingkat</h4>
+                        <p>Projek pembinaan banglo persendirian bertemakan kontemporari moden.</p>
+                        <div class="portfolio-meta">
+                            <span><i class="fa-solid fa-location-dot"></i> Bangi, Selangor</span>
+                            <span style="color: var(--success);">SIAP SEPENUHNYA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio 2 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800" alt="Renovasi Semi-D" onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800'">
+                        <span class="portfolio-badge">Renovasi Dapur & Bilik</span>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Sambungan Dapur Semi-D</h4>
+                        <p>Kerja-kerja renovasi penyambungan struktur belakang untuk dapur kering & basah.</p>
+                        <div class="portfolio-meta">
+                            <span><i class="fa-solid fa-location-dot"></i> Shah Alam, Selangor</span>
+                            <span style="color: var(--success);">SIAP SEPENUHNYA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio 3 -->
+                <div class="portfolio-card">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800" alt="Kerja Siling & Pengecatan" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=800'">
+                        <span class="portfolio-badge">Dekorasi Siling Kapur</span>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Kerja Siling & Plastering</h4>
+                        <p>Ubahsuai ruang tamu flat kos rendah dengan siling kapur bertingkat & pencahayaan LED.</p>
+                        <div class="portfolio-meta">
+                            <span><i class="fa-solid fa-location-dot"></i> Ampang, KL</span>
+                            <span style="color: var(--success);">SIAP SEPENUHNYA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ulasan Pelanggan</span>
+                <h2 class="section-title">Apa Kata Pemilik Rumah Tentang Kami?</h2>
+                <p class="section-desc">Kepuasan hati pelanggan kami adalah inspirasi dan kebanggaan utama di Valten Enterprise.</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Sangat berpuas hati dengan hasil pengubahsuaian rumah kami di Bangi. Valten Enterprise sangat telus dari segi kos, tiada caj tersembunyi seperti kontraktor yang lepas-lepas. Projek juga siap seminggu awal daripada tarikh janji."</p>
+                    <div class="client-profile">
+                        <div class="client-avatar">AI</div>
+                        <div class="client-info">
+                            <h5>Ahmad Idham</h5>
+                            <p>Pemilik Banglo 2-Tingkat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Bermula dengan sekadar menghantar dokumen pelan dan BOQ kasar melalui web mereka, rundingan diteruskan dengan sangat lancar. Penyelia projek mereka memberikan cadangan bahan yang berkualiti tapi jimat."</p>
+                    <div class="client-profile">
+                        <div class="client-avatar">SR</div>
+                        <div class="client-info">
+                            <h5>Siti Ramlah</h5>
+                            <p>Pemilik Rumah Semi-D</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Kerja kemas, tepat pada masa, dan pasukan mereka sangat hormat ruang rumah kami sepanjang pembinaan. Siling kapur yang dipasang nampak sangat kemas dan moden."</p>
+                    <div class="client-profile">
+                        <div class="client-avatar">MK</div>
+                        <div class="client-info">
+                            <h5>Mohd Khairi</h5>
+                            <p>Ubahsuai Siling Kapur & Dapur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT, BOQ UPLOAD & INQUIRY FORM -->
+    <section class="contact" id="boq-form">
+        <div class="container contact-grid">
+            <div class="contact-info-side">
+                <span class="section-tag" style="background-color: rgba(255,255,255,0.1); color: var(--primary);">Mulakan Projek Anda</span>
+                <h2>Hubungi Kami Untuk Dapatkan Anggaran Kos</h2>
+                <p>Isi borang pertanyaan di sebelah, muat naik dokumen/fail BOQ anda jika ada, dan butiran anda akan dijana secara automatik ke pesanan WhatsApp untuk memudahkan perbincangan.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="cd-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="cd-text">
+                            <h4>Telefon & WhatsApp</h4>
+                            <p>+6011-2641 7255</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cd-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="cd-text">
+                            <h4>E-mel Pertanyaan</h4>
+                            <p>valten.enterprise@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="cd-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="cd-text">
+                            <h4>Kawasan Liputan</h4>
+                            <p>Kuala Lumpur, Selangor, Putrajaya, dan Negeri Sembilan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Conversion Lead Form -->
+            <div class="form-container">
+                <h3>Borang Pertanyaan & BOQ</h3>
+                <p>Sila isi butiran di bawah dengan lengkap.</p>
+                
+                <form id="leadForm">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label class="form-label" for="clientName">Nama Penuh <span style="color: red;">*</span></label>
+                            <input type="text" id="clientName" class="form-control" placeholder="Contoh: Ahmad" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="clientPhone">No. Telefon <span style="color: red;">*</span></label>
+                            <input type="tel" id="clientPhone" class="form-control" placeholder="Contoh: 0123456789" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label class="form-label" for="clientLocation">Lokasi Projek <span style="color: red;">*</span></label>
+                            <input type="text" id="clientLocation" class="form-control" placeholder="Contoh: Bangi, Selangor" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="projectType">Jenis Projek <span style="color: red;">*</span></label>
+                            <select id="projectType" class="form-control" required>
+                                <option value="" disabled selected>Pilih Jenis Projek</option>
+                                <option value="Bina Rumah Baru">Bina Rumah Baru</option>
+                                <option value="Ubahsuai Rumah / Kedai">Ubahsuai Rumah / Kedai</option>
+                                <option value="Sebut Harga BOQ Sahaja">Sebut Harga BOQ Sahaja</option>
+                                <option value="Lain-lain / Pertanyaan Am">Lain-lain / Pertanyaan Am</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Fail BOQ / Pelan Projek (Jika ada)</label>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <div class="upload-text">Klik untuk pilih fail BOQ / Pelan</div>
+                            <div class="upload-subtext">Format yang diterima: PDF, Excel (XLSX), Gambar (Max 10MB)</div>
+                            <input type="file" id="boqFile" class="file-input" accept=".pdf,.xls,.xlsx,.png,.jpg,.jpeg,.zip">
+                        </div>
+                        <div class="file-selected-info" id="fileSelectedInfo">
+                            <span><i class="fa-solid fa-file-invoice"></i> <span id="fileNameDisplay">nama-fail.pdf</span></span>
+                            <button type="button" id="removeFileBtn"><i class="fa-solid fa-trash"></i> Batal</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="clientMessage">Butiran Tambahan / Huraian Projek <span style="color: red;">*</span></label>
+                        <textarea id="clientMessage" class="form-control" rows="4" placeholder="Sila huraikan projek idaman anda (cth: Saiz ruang, konsep, bajet anggaran, atau spesifikasi khusus)." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" style="width: 100%;">
+                        <i class="fa-brands fa-whatsapp"></i> Hantar Ke WhatsApp Sekarang
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Soalan Lazim</span>
+                <h2 class="section-title">Jawapan kepada Kemusykilan Anda</h2>
+                <p class="section-desc">Ketahui lebih terperinci mengenai sistem kerja kami bagi memastikan kelancaran projek anda.</p>
+            </div>
+
+            <div class="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Adakah sebut harga yang diberikan adalah percuma?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya! Anggaran sebut harga permulaan berdasarkan dokumen BOQ atau dimensi kasar yang anda berikan adalah 100% percuma tanpa sebarang caj.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Berapakah jangka masa waranti selepas projek diserahkan?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Kami menyediakan jaminan kualiti (*Defect Liability Period*) antara 6 bulan sehingga 1 tahun mengikut skala projek anda bagi melindungi anda daripada sebarang kecacatan struktur binaan.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Adakah Valten Enterprise berdaftar di bawah CIDB?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, kami adalah kontraktor berdaftar yang sah di bawah CIDB Malaysia, membolehkan kami melaksanakan projek pembinaan bertaraf tinggi secara profesional dan sah dari segi undang-undang.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Bagaimanakah fail BOQ saya diproses?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sebaik sahaja anda menghantar maklumat BOQ di borang laman web, kami akan menerima butiran permohonan anda melalui WhatsApp. Selepas itu, kami akan menganalisis senarai kuantiti untuk menentukan sebut harga paling kompetitif yang sesuai dengan spesifikasi anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title" style="color: white;">VALTEN</span>
+                        <span class="logo-subtitle">ENTERPRISE</span>
+                    </div>
+                </a>
+                <p>Valten Enterprise ialah kontraktor pembinaan am & renovasi rumah berlesen yang bertapak di Selangor. Keutamaan kami adalah kualiti pembinaan premium dan ketelusan harga.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Pautan Pantas</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Utama</a></li>
+                    <li><a href="#perkhidmatan">Perkhidmatan</a></li>
+                    <li><a href="#kelebihan">Kelebihan Kami</a></li>
+                    <li><a href="#portfolio">Projek Terkini</a></li>
+                    <li><a href="#boq-form">Borang BOQ / Pertanyaan</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Kawasan Operasi</h4>
+                <p style="font-size: 14px; line-height: 1.8; color: #94a3b8;">
+                    Kami bersedia berkhidmat di kawasan:<br>
+                    <i class="fa-solid fa-check" style="color: var(--primary);"></i> Selangor (Semua daerah)<br>
+                    <i class="fa-solid fa-check" style="color: var(--primary);"></i> Kuala Lumpur & Putrajaya<br>
+                    <i class="fa-solid fa-check" style="color: var(--primary);"></i> Negeri Sembilan Utara
+                </p>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 VALTEN ENTERPRISE. Semua Hak Cipta Terpelihara. Direka untuk kepuasan pelanggan.</p>
+            <p>Kontraktor CIDB G3 Berdaftar</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR LOGIC -->
+    <script>
+        // Hamburger Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+        const header = document.getElementById('header');
+
+        hamburgerBtn.addEventListener('click', () => {
+            document.body.classList.toggle('mobile-menu-active');
+            const icon = hamburgerBtn.querySelector('i');
+            if(document.body.classList.contains('mobile-menu-active')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        // Close mobile menu on clicking any navigation link
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                document.body.classList.remove('mobile-menu-active');
+                hamburgerBtn.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Header Style Change on Scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.boxShadow = 'var(--shadow-md)';
+                header.style.backgroundColor = '#ffffff';
+            } else {
+                header.style.boxShadow = 'var(--shadow-sm)';
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // FAQ Accordion Logic
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all FAQ items first
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Toggle active on clicked item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // File Selection Logic
+        const boqFileInput = document.getElementById('boqFile');
+        const uploadArea = document.getElementById('uploadArea');
+        const fileSelectedInfo = document.getElementById('fileSelectedInfo');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        const removeFileBtn = document.getElementById('removeFileBtn');
+
+        boqFileInput.addEventListener('change', (e) => {
+            handleFileSelect(e.target.files[0]);
+        });
+
+        // Drag & Drop for File Upload Area
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+            }, false);
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length) {
+                boqFileInput.files = files;
+                handleFileSelect(files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            if (file) {
+                fileNameDisplay.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                fileSelectedInfo.style.display = 'flex';
+                uploadArea.style.display = 'none';
+            }
+        }
+
+        removeFileBtn.addEventListener('click', () => {
+            boqFileInput.value = '';
+            fileSelectedInfo.style.display = 'none';
+            uploadArea.style.display = 'block';
+        });
+
+        // Form Submission - WhatsApp Send Logic
+        const leadForm = document.getElementById('leadForm');
+        leadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Form inputs
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const location = document.getElementById('clientLocation').value;
+            const projectType = document.getElementById('projectType').value;
+            const message = document.getElementById('clientMessage').value;
+            const file = boqFileInput.files[0];
+
+            // Format message template for WhatsApp
+            let whatsappMsg = `🏗️ *PERTANYAAN SEBUT HARGA / BOQ - VALTEN ENTERPRISE* 🏗️\n\n`;
+            whatsappMsg += `👤 *Nama Pelanggan:* ${name}\n`;
+            whatsappMsg += `📞 *No. Telefon:* ${phone}\n`;
+            whatsappMsg += `📍 *Lokasi Projek:* ${location}\n`;
+            whatsappMsg += `📋 *Jenis Projek:* ${projectType}\n`;
+            
+            if (file) {
+                whatsappMsg += `📁 *Lampiran BOQ:* Ada (${file.name})\n`;
+                whatsappMsg += `💡 _(Nota: Saya akan melampirkan fail dokumen ini bersama mesej ini di WhatsApp selepas ini)_\n`;
+            } else {
+                whatsappMsg += `📁 *Lampiran BOQ:* Tiada (Hanya Pertanyaan Am)\n`;
+            }
+
+            whatsappMsg += `\n💬 *Huraian & Butiran Projek:*\n"${message}"\n\n`;
+            whatsappMsg += `---`;
+
+            // WhatsApp number for Valten Enterprise (01126417255 -> 601126417255 in international format)
+            const waNumber = "601126417255";
+            const encodedMsg = encodeURIComponent(whatsappMsg);
+            const waUrl = `https://wa.me/${waNumber}?text=${encodedMsg}`;
+
+            // Open WhatsApp link in a new tab
+            window.open(waUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
